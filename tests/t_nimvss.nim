@@ -33,10 +33,8 @@ proc testCreateSnapshot() =
   echo "== Testing create snapshots =="
   var
     session = newVssSession(persistent=false)
-    snapHandle:HANDLE
     snapshot = session.createSnapshot("C:", openHandle=true)
   session.close
-  defer: snapHandle.CloseHandle()
   echo $snapshot.info
   doAssert snapshot.state.handle != INVALID_HANDLE_VALUE, "Got handle"
   doAssert snapshot.info.devicePath.len > 0, "Got valid path"
