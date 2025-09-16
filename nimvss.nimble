@@ -1,6 +1,6 @@
 # Package
 
-version       = "0.1.0"
+version       = "0.1.1"
 author        = "srozb"
 description   = "Minimal Nim library that provides simple access to Windows Volume Shadow Copy Service (VSS)"
 license       = "MIT"

@@ -3,6 +3,7 @@
 ## Utilities to enable/check process token privileges required for some
 ## VSS operations (e.g., `SeBackupPrivilege`).
 import winim/lean
+import std/widestrs
 import errors
 
 proc enablePrivilege*(privilege: string, enable = true): bool =
@@ -13,8 +14,9 @@ proc enablePrivilege*(privilege: string, enable = true): bool =
     tp: TOKEN_PRIVILEGES
     luid: LUID
 
+  let wpriv = newWideCString(privilege)
   ensureTrue(
-    LookupPrivilegeValue(NULL, privilege.LPCWSTR, luid), "LookupPrivilegeValue"
+    LookupPrivilegeValueW(cast[LPCWSTR](nil), wpriv, addr luid), "LookupPrivilegeValue"
   )
 
   tp.Privileges[0].Attributes = (if enable: SE_PRIVILEGE_ENABLED else: 0)
@@ -55,8 +57,9 @@ proc havePrivilege*(privilege: string): bool =
   ## Returns true only if the privilege exists and is enabled.
   ## Raises WinError on underlying WinAPI call failures.
   var luid: LUID
+  let wpriv = newWideCString(privilege)
   ensureTrue(
-    LookupPrivilegeValue(NULL, privilege.LPCWSTR, luid), "LookupPrivilegeValue"
+    LookupPrivilegeValueW(cast[LPCWSTR](nil), wpriv, addr luid), "LookupPrivilegeValue"
   )
 
   var hToken: HANDLE

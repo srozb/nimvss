@@ -17,7 +17,7 @@ proc testListSnapshots() =
   for s in snaps.values:
     echo $s.info
   if snaps.len == 0:
-    echo "No snapshots found (try creating one manually with 'vssadmin create shadow /for=C:')."
+    echo "No snapshots found."
 
 proc testDeleteSnapshot() =
   echo "== Deleting last snapshot =="
